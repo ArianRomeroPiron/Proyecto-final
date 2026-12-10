@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Préstamos activos</h1>
+<p class="total">Activos: <span id="total-activos">{{ prestamos|length }}</span> · Vencidos: <span id="total-vencidos">{{ vencidos|length }}</span></p>
+<table>
+  <thead><tr><th>#</th><th>Libro</th><th>Lector</th><th>Prestado</th><th>Devolver el</th><th>Estado</th><th></th></tr></thead>
+  <tbody>
+  {% for p in prestamos %}
+    <tr class="{{ 'bajo' if p.id in vencidos }}" data-lector="{{ p.lector }}">
+      <td>{{ p.id }}</td><td>{{ p.titulo }}</td><td>{{ p.lector }}</td>
+      <td>{{ p.fecha_prestamo }}</td><td>{{ p.fecha_devolucion }}</td>
+      <td class="estado">{{ 'Vencido' if p.id in vencidos else 'A tiempo' }}</td>
+      <td><form method="post" action="{{ url_for('prestamo_devolver', pid=p.id) }}"><button type="submit">Devolver</button></form></td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">No hay préstamos activos.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

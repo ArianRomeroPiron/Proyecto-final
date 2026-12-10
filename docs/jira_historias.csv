@@ -1,0 +1,76 @@
+﻿Issue ID,Parent ID,Issue Type,Summary,Description,Story Points,Priority,Labels
+1,,Epic,EP-01 Gestión de usuarios y seguridad,"Registro, inicio y cierre de sesión, protección de rutas.",,Medium,release-1
+2,,Epic,EP-02 Gestión del catálogo,"Registro, edición, eliminación y búsqueda de libros, ejemplares, alertas y exportación.",,Medium,release-1
+3,,Epic,EP-03 Préstamos y devoluciones,"Préstamo de libros con control de disponibilidad, seguimiento y devolución.",,Medium,release-1
+100,1,Story,HU-01 Registro de usuario,"Como bibliotecario, quiero registrar una cuenta con usuario y contraseña para que solo el personal autorizado use el sistema.
+
+Criterios de aceptación:
+* El usuario debe tener al menos 3 caracteres y la contraseña al menos 6.
+* No se permite registrar un usuario que ya existe; se muestra un mensaje de error.
+* La contraseña se guarda cifrada (hash), nunca en texto plano.
+* Al registrarse correctamente se redirige al inicio de sesión con un mensaje de confirmación.",3,High,sprint-1
+101,1,Story,HU-02 Inicio y cierre de sesión,"Como bibliotecario, quiero iniciar y cerrar sesión para acceder a las funciones del sistema de forma segura.
+
+Criterios de aceptación:
+* Con credenciales válidas se accede al catálogo y se muestra el nombre del usuario.
+* Con credenciales inválidas se muestra “Usuario o contraseña incorrectos”.
+* Las páginas internas redirigen al inicio de sesión si no hay sesión activa.
+* Al cerrar sesión no se puede volver a las páginas internas sin iniciar sesión.",3,High,sprint-1
+102,2,Story,HU-03 Registrar libro,"Como bibliotecario, quiero registrar libros con código, título, autor, categoría y ejemplares para tener el catálogo de la biblioteca en el sistema.
+
+Criterios de aceptación:
+* Código, título, autor y categoría son obligatorios.
+* La cantidad de ejemplares debe ser un número entero no negativo.
+* No se permiten dos libros con el mismo código.
+* Si no se indica el mínimo para la alerta, se asigna 1 por defecto.",5,High,sprint-1
+103,2,Story,HU-04 Editar libro,"Como bibliotecario, quiero modificar los datos de un libro para corregir errores o actualizar la edición.
+
+Criterios de aceptación:
+* El formulario se muestra con los datos actuales del libro.
+* Se aplican las mismas validaciones que al registrar.
+* Al guardar se muestra “Libro actualizado” y el cambio se refleja en el catálogo.",3,Medium,sprint-1
+104,2,Story,HU-05 Eliminar libro,"Como bibliotecario, quiero eliminar libros dados de baja para mantener el catálogo actualizado.
+
+Criterios de aceptación:
+* Se solicita confirmación antes de eliminar.
+* Un libro con préstamos registrados no se puede eliminar (se conserva el historial).
+* Al eliminar se muestra “Libro eliminado” y desaparece del catálogo.",2,Medium,sprint-1
+105,2,Story,HU-06 Buscar libros,"Como estudiante o bibliotecario, quiero buscar libros por título, autor, código o categoría para saber rápidamente si la biblioteca lo tiene.
+
+Criterios de aceptación:
+* La búsqueda acepta coincidencias parciales y no distingue mayúsculas de minúsculas.
+* Si no hay resultados se muestra “No hay libros”.
+* Con la búsqueda vacía se muestra todo el catálogo.",2,Medium,sprint-1
+106,2,Story,HU-07 Agregar ejemplares,"Como bibliotecario, quiero agregar los ejemplares nuevos que llegan de un libro para que la disponibilidad esté actualizada.
+
+Criterios de aceptación:
+* La cantidad debe ser un entero mayor que 0.
+* Los ejemplares disponibles aumentan exactamente en la cantidad indicada.
+* Se muestra un mensaje con los ejemplares agregados.",3,High,sprint-2
+107,3,Story,HU-08 Registrar préstamo,"Como bibliotecario, quiero prestar un libro a un lector por un plazo determinado para llevar control de quién tiene cada libro y cuándo debe devolverlo.
+
+Criterios de aceptación:
+* Solo se listan libros con ejemplares disponibles.
+* El nombre del lector es obligatorio y el plazo debe ser de 1 a 30 días.
+* La fecha de devolución se calcula como la fecha de hoy más el plazo.
+* Si no hay ejemplares, el préstamo se rechaza y la disponibilidad no cambia.
+* Al registrar el préstamo se descuenta un ejemplar y se muestra la fecha de devolución.",8,High,sprint-2
+108,2,Story,HU-09 Alerta de pocos ejemplares,"Como bibliotecario, quiero ver qué libros tienen pocos ejemplares disponibles para adquirir más copias de los más solicitados.
+
+Criterios de aceptación:
+* Un libro tiene pocos ejemplares cuando su disponibilidad es menor o igual al mínimo.
+* En el catálogo aparece un aviso con el título y la cantidad de cada libro en esa situación.
+* Las filas de esos libros se resaltan; si no hay ninguno, no aparece el aviso.",3,Medium,sprint-2
+109,3,Story,HU-10 Préstamos activos y devolución,"Como bibliotecario, quiero ver los préstamos activos y registrar las devoluciones para saber qué libros están vencidos y recuperarlos.
+
+Criterios de aceptación:
+* Se listan los préstamos no devueltos con libro, lector, fecha de préstamo y de devolución.
+* Los préstamos cuya fecha de devolución ya pasó se marcan como “Vencido” y se resaltan.
+* Se muestra la cantidad de préstamos activos y vencidos.
+* Al devolver, el préstamo sale de la lista y el libro recupera un ejemplar; no se puede devolver dos veces.",5,High,sprint-2
+110,2,Story,HU-11 Exportar catálogo a CSV,"Como coordinador académico, quiero descargar el catálogo en un archivo CSV para abrirlo en Excel y hacer inventarios o informes.
+
+Criterios de aceptación:
+* El archivo se descarga con el nombre catalogo.csv.
+* Incluye código, título, autor, categoría, ejemplares y mínimo.
+* Los acentos se ven correctamente al abrirlo en Excel (UTF-8 con BOM).",2,Low,sprint-2

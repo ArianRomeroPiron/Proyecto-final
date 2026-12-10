@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>{{ 'Editar' if lid else 'Nuevo' }} libro</h1>
+<form method="post" class="tarjeta">
+  <label>Código / ISBN <input name="codigo" id="codigo" value="{{ libro.codigo if libro }}" required></label>
+  <label>Título <input name="titulo" id="titulo" value="{{ libro.titulo if libro }}" required></label>
+  <label>Autor <input name="autor" id="autor" value="{{ libro.autor if libro }}" required></label>
+  <label>Categoría <input name="categoria" id="categoria" value="{{ libro.categoria if libro }}" required></label>
+  <label>Ejemplares disponibles <input name="ejemplares" id="ejemplares" type="number" value="{{ libro.ejemplares if libro }}" required></label>
+  <label>Mínimo para alerta <input name="minimo" id="minimo" type="number" value="{{ libro.minimo if libro else 1 }}"></label>
+  <button type="submit">Guardar</button>
+  <a href="{{ url_for('libros') }}">Cancelar</a>
+</form>
+{% endblock %}

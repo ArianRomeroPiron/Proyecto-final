@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.db
+.pytest_tmp/
+.pytest_cache/
+.venv/
+reporte-pruebas.html

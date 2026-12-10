@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Registro de usuario</h1>
+<form method="post" class="tarjeta">
+  <label>Usuario <input name="usuario" id="usuario" required></label>
+  <label>Contraseña (mínimo 6) <input name="clave" id="clave" type="password" required></label>
+  <button type="submit">Registrarme</button>
+</form>
+<p><a href="{{ url_for('login') }}">Volver al inicio de sesión</a></p>
+{% endblock %}

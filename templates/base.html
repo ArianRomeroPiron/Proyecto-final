@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BiblioGestor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <strong>BiblioGestor</strong>
+  {% if session.usuario %}
+  <nav>
+    <a href="{{ url_for('libros') }}">Catálogo</a>
+    <a href="{{ url_for('prestamo') }}">Nuevo préstamo</a>
+    <a href="{{ url_for('prestamos_activos') }}">Préstamos activos</a>
+    <span>Usuario: {{ session.usuario }}</span>
+    <a href="{{ url_for('logout') }}" id="logout">Cerrar sesión</a>
+  </nav>
+  {% endif %}
+</header>
+<main>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+    <p class="flash {{ cat }}" role="alert">{{ msg }}</p>
+  {% endfor %}
+  {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block contenido %}
+<h1>Nuevo préstamo</h1>
+<form method="post" class="tarjeta">
+  <label>Libro
+    <select name="libro_id" id="libro_id" required>
+      <option value="">-- Seleccione --</option>
+      {% for l in libros %}
+      <option value="{{ l.id }}">{{ l.titulo }} — {{ l.autor }} (disp. {{ l.ejemplares }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Nombre del lector <input name="lector" id="lector" required></label>
+  <label>Plazo en días (1 a {{ dias_max }}) <input name="dias" id="dias" type="number" value="7" required></label>
+  <button type="submit">Registrar préstamo</button>
+</form>
+{% endblock %}
